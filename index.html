@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farhan Adhimukti Tertia — Portfolio</title>
+  <meta name="description" content="Portofolio Farhan Adhimukti Tertia — web developer, graphic designer, dan trainer AI." />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Allura&family=Inter:wght@300;400;500;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="is-loading">
+
+  <!-- ============ PRELOADER ============ -->
+  <div class="loader" aria-hidden="true">
+    <div class="ld-guide ld-guide--h" data-g="top"></div>
+    <div class="ld-guide ld-guide--h" data-g="bottom"></div>
+    <div class="ld-guide ld-guide--v" data-g="left"></div>
+    <div class="ld-guide ld-guide--v" data-g="right"></div>
+
+    <div class="ld-hello">
+      <span class="ld-l">H</span><span class="ld-l">E</span><span class="ld-l">L</span><span class="ld-l">L</span><span class="ld-l">O</span><span class="ld-dot"></span>
+      <span class="ld-caret"></span>
+      <div class="ld-sel"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+
+    <div class="ld-cursor">
+      <svg viewBox="0 0 24 24"><path d="M4 2l15 9.5-6.6 1.4 3.7 7.3-3 1.5-3.7-7.4L4 18.6z" /></svg>
+    </div>
+  </div>
+
+  <!-- ============ CURSOR (desktop) ============ -->
+  <div class="cursor" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <a href="#hero" class="nav__logo">Farhan<span>.</span></a>
+    <nav class="nav__links" aria-label="Navigasi utama">
+      <a href="#tentang">Tentang</a>
+      <a href="#sertifikasi">Sertifikasi</a>
+      <a href="#proyek">Proyek</a>
+      <a href="#desain">Desain</a>
+      <a href="#pengalaman">Pengalaman</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+    <button class="nav__burger" aria-label="Buka menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <div class="menu" aria-hidden="true">
+    <a href="#tentang">Tentang</a>
+    <a href="#sertifikasi">Sertifikasi</a>
+    <a href="#proyek">Proyek</a>
+    <a href="#desain">Desain</a>
+    <a href="#pengalaman">Pengalaman</a>
+    <a href="#kontak">Kontak</a>
+  </div>
+
+  <main>
+    <!-- ============ 1. HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="hero__top">
+        <p class="hero__role"><span class="red">Web Developer</span><br />Digital Creator</p>
+        <p class="hero__status">Available for project <span class="star">✦</span></p>
+      </div>
+
+      <!-- Teks raksasa yang berganti -->
+      <h2 class="hero__word" aria-label="Portfolio, Experience">
+        <span class="hero__word-item" data-word="PORTFOLIO"></span>
+        <span class="hero__word-item" data-word="EXPERIENCE"></span>
+      </h2>
+
+      <!-- FOTO hero (latar sudah dihapus) -->
+      <div class="hero__photo">
+        <img src="assets/foto-farhan.webp" alt="Foto Farhan Adhimukti Tertia" class="slot-img" />
+        <div class="slot-ph">Foto kamu<br /><small>assets/foto-farhan.webp</small></div>
+      </div>
+
+      <div class="hero__name">
+        <p class="hero__hello">Hello, I'm</p>
+        <h1><span class="line"><span>FARHAN</span></span><span class="line"><span>ADHIMUKTI</span></span></h1>
+      </div>
+
+      <div class="hero__tagline">
+        <span class="hero__circle">✦</span>
+        <p>Mengubah ide jadi<br />pengalaman digital yang berdampak.</p>
+      </div>
+
+      <div class="hero__scroll"><span></span>Scroll</div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Web Development ✦ Graphic Design ✦ AI Engineer ✦ Web Development ✦ Graphic Design ✦ AI Engineer ✦&nbsp;</span>
+        <span>Web Development ✦ Graphic Design ✦ AI Engineer ✦ Web Development ✦ Graphic Design ✦ AI Engineer ✦&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- ============ 2. TENTANG SAYA ============ -->
+    <section class="section about" id="tentang">
+      <p class="label"><span>01</span> Tentang saya</p>
+      <p class="about__text split-words">
+        Profesional di bidang teknologi dan industri kreatif dengan pengalaman dalam AI Engineering, pengembangan website, media sosial specialist, dan desain grafis. Berpengalaman mengelola proyek digital, menyusun strategi bisnis dan pemasaran, serta memimpin tim kreatif. Telah mengembangkan berbagai website untuk institusi pendidikan, media, komunitas dan organisasi.
+      </p>
+
+      <div class="about__grid">
+        <div class="about__col reveal">
+          <h3>Keahlian aplikasi</h3>
+          <ul class="skills">
+            <li><span class="skills__icon"><img src="assets/icons/figma.webp" alt="" loading="lazy" /></span>Figma</li>
+            <li><span class="skills__icon"><img src="assets/icons/photoshop.webp" alt="" loading="lazy" /></span>Photoshop</li>
+            <li><span class="skills__icon"><img src="assets/icons/canva.webp" alt="" loading="lazy" /></span>Canva</li>
+            <li><span class="skills__icon"><img src="assets/icons/capcut.webp" alt="" loading="lazy" /></span>CapCut</li>
+            <li><span class="skills__icon"><img src="assets/icons/office.webp" alt="" loading="lazy" /></span>Office</li>
+          </ul>
+        </div>
+        <div class="about__col reveal">
+          <h3>AI tools</h3>
+          <ul class="skills">
+            <li><span class="skills__icon"><img src="assets/icons/chatgpt.webp" alt="" loading="lazy" /></span>ChatGPT</li>
+            <li><span class="skills__icon"><img src="assets/icons/claude.webp" alt="" loading="lazy" /></span>Claude</li>
+            <li><span class="skills__icon"><img src="assets/icons/gemini.webp" alt="" loading="lazy" /></span>Gemini</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="speaker reveal">
+        <h3>Pengalaman pemateri</h3>
+        <ol class="speaker__list">
+          <li><span>01</span>Trainer — Pemateri Program MBA MAYA, PNM Cabang Jambi</li>
+          <li><span>02</span>Fasilitator Training of Trainer — Future Trainer Academy, Universitas Sumatera Utara</li>
+          <li><span>03</span>Pemateri Kreativitas Pemuda 2025 — Digital Marketing for SMEs</li>
+          <li><span>04</span>Pemateri Balai Latihan Kerja Tematik, Tools AI — Dispora Kota Jambi</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 2b. SERTIFIKASI BNSP ============ -->
+    <section class="section certs" id="sertifikasi">
+      <p class="label"><span>02</span> Sertifikasi</p>
+      <h2 class="title split-chars">BNSP <em>certified</em></h2>
+      <div class="certs__grid">
+        <figure class="cert reveal">
+          <div class="cert__media"><img src="assets/cert-uiux.webp" alt="Sertifikat Kompetensi BNSP Desainer UI/UX" class="slot-img" loading="lazy" /><div class="slot-ph">Sertifikat 1</div></div>
+          <figcaption>
+            <span class="cert__badge">BNSP · LSP Teknologi Digital</span>
+            <h3>Desainer UI/UX</h3>
+            <p>Desain Komunikasi Visual · Juli 2025</p>
+          </figcaption>
+        </figure>
+        <figure class="cert reveal">
+          <div class="cert__media"><img src="assets/cert-operator.webp" alt="Sertifikat Kompetensi BNSP Operator Komputer Muda" class="slot-img" loading="lazy" /><div class="slot-ph">Sertifikat 2</div></div>
+          <figcaption>
+            <span class="cert__badge">BNSP · LSP Teknologi Digital</span>
+            <h3>Operator Komputer Muda</h3>
+            <p>Aplikasi Perkantoran · Juli 2025</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 3. PROYEK WEB (4) ============ -->
+    <section class="section projects" id="proyek">
+      <p class="label"><span>03</span> Proyek website</p>
+      <h2 class="title split-chars">Selected <em>work</em></h2>
+
+      <div class="projects__grid">
+        <a class="card reveal" href="https://law.unja.ac.id" target="_blank" rel="noopener">
+          <div class="card__browser"><i></i><i></i><i></i><span>law.unja.ac.id</span></div>
+          <div class="card__media">
+            <img src="assets/web/web-hukum.webp" alt="Website Fakultas Hukum UNJA" class="slot-img" loading="lazy" />
+            <div class="slot-ph">Screenshot web<br /><small>assets/web/web-hukum.webp</small></div>
+          </div>
+          <div class="card__info">
+            <h3>Fakultas Hukum</h3>
+            <p>Universitas Jambi</p>
+            <span class="card__arrow">↗</span>
+          </div>
+        </a>
+
+        <a class="card reveal" href="https://fisipol.unja.ac.id" target="_blank" rel="noopener">
+          <div class="card__browser"><i></i><i></i><i></i><span>fisipol.unja.ac.id</span></div>
+          <div class="card__media">
+            <img src="assets/web/web-jisip.webp" alt="Website Jurusan JISIP UNJA" class="slot-img" loading="lazy" />
+            <div class="slot-ph">Screenshot web<br /><small>assets/web/web-jisip.webp</small></div>
+          </div>
+          <div class="card__info">
+            <h3>Jurusan JISIP</h3>
+            <p>Universitas Jambi</p>
+            <span class="card__arrow">↗</span>
+          </div>
+        </a>
+
+        <a class="card reveal" href="https://ilmupolitik.unja.ac.id" target="_blank" rel="noopener">
+          <div class="card__browser"><i></i><i></i><i></i><span>ilmupolitik.unja.ac.id</span></div>
+          <div class="card__media">
+            <img src="assets/web/web-ilmu-politik.webp" alt="Website Prodi Ilmu Politik UNJA" class="slot-img" loading="lazy" />
+            <div class="slot-ph">Screenshot web<br /><small>assets/web/web-ilmu-politik.webp</small></div>
+          </div>
+          <div class="card__info">
+            <h3>Prodi Ilmu Politik</h3>
+            <p>Universitas Jambi</p>
+            <span class="card__arrow">↗</span>
+          </div>
+        </a>
+
+        <a class="card reveal" href="https://ipem.unja.ac.id" target="_blank" rel="noopener">
+          <div class="card__browser"><i></i><i></i><i></i><span>ipem.unja.ac.id</span></div>
+          <div class="card__media">
+            <img src="assets/web/web-ilmu-pemerintahan.webp" alt="Website Prodi Ilmu Pemerintahan UNJA" class="slot-img" loading="lazy" />
+            <div class="slot-ph">Screenshot web<br /><small>assets/web/web-ilmu-pemerintahan.webp</small></div>
+          </div>
+          <div class="card__info">
+            <h3>Prodi Ilmu Pemerintahan</h3>
+            <p>Universitas Jambi</p>
+            <span class="card__arrow">↗</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ 4. PROYEK DESAIN ============ -->
+    <section class="section design" id="desain">
+      <p class="label"><span>04</span> Proyek desain</p>
+      <h2 class="title split-chars">Poster <em>design</em></h2>
+
+      <!-- 4 desain feed Instagram (rasio 9:16) -->
+      <div class="design__grid">
+        <figure class="tile reveal"><div class="tile__media"><img src="assets/desain/desain-1.webp" alt="Konten Instagram Connective.id" class="slot-img" loading="lazy" /><div class="slot-ph">Desain 1</div></div><figcaption>Connective.id</figcaption></figure>
+        <figure class="tile reveal"><div class="tile__media"><img src="assets/desain/desain-2.webp" alt="Konten Instagram Kiyto Consent" class="slot-img" loading="lazy" /><div class="slot-ph">Desain 2</div></div><figcaption>Kiyto Consent</figcaption></figure>
+        <figure class="tile reveal"><div class="tile__media"><img src="assets/desain/desain-3.webp" alt="Konten Instagram Hallo Talks" class="slot-img" loading="lazy" /><div class="slot-ph">Desain 3</div></div><figcaption>Hallo Talks</figcaption></figure>
+        <figure class="tile reveal"><div class="tile__media"><img src="assets/desain/desain-4.webp" alt="Konten Instagram InviteMomentKita" class="slot-img" loading="lazy" /><div class="slot-ph">Desain 4</div></div><figcaption>InviteMomentKita</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ============ 5. EXPERIENCE: POSTER PEMBICARA ============ -->
+    <section class="experience" id="pengalaman">
+      <div class="experience__head">
+        <p class="label"><span>05</span> Experience</p>
+        <h2 class="title split-chars">Speaker <em>poster</em></h2>
+      </div>
+      <!-- Poster berjalan otomatis (auto scroll). Tambah poster: salin satu <figure> -->
+      <div class="experience__marquee">
+        <div class="experience__track">
+          <figure class="poster"><img src="assets/poster/poster-1.webp" alt="Poster Workshop Web Development" class="slot-img" loading="lazy" /><div class="slot-ph">Poster 1</div><figcaption>Workshop Web Development — Kiyto Consent, BPBD Jambi</figcaption></figure>
+          <figure class="poster"><img src="assets/poster/poster-2.webp" alt="Poster Kunci Foto Produk Berkualitas" class="slot-img" loading="lazy" /><div class="slot-ph">Poster 2</div><figcaption>Kunci Foto Produk Berkualitas — PNM × Cakap Kreatif</figcaption></figure>
+          <figure class="poster"><img src="assets/poster/poster-3.webp" alt="Poster Sobat Prestasi Universitas Muhammadiyah Jambi" class="slot-img" loading="lazy" /><div class="slot-ph">Poster 3</div><figcaption>Sobat Prestasi — Juara I Pemuda Pelopor Kota Jambi 2025</figcaption></figure>
+          <figure class="poster"><img src="assets/poster/poster-4.webp" alt="Poster Optimalisasi Foto Produk" class="slot-img" loading="lazy" /><div class="slot-ph">Poster 4</div><figcaption>Optimalisasi Foto Produk — PNM × Cakap Kreatif</figcaption></figure>
+          <figure class="poster"><img src="assets/poster/poster-5.webp" alt="Poster Local Brand Roadshow" class="slot-img" loading="lazy" /><div class="slot-ph">Poster 5</div><figcaption>Local Brand Roadshow — PNM MBA MAYA 2026</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. KONTAK ============ -->
+    <section class="contact" id="kontak">
+      <p class="label"><span>06</span> Kontak</p>
+      <h2 class="contact__big split-chars">LET'S TALK</h2>
+      <div class="contact__links">
+        <a href="https://www.instagram.com/farhan_adhimukti" target="_blank" rel="noopener" class="btn magnetic">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          Instagram
+        </a>
+        <a href="https://www.threads.com/@farhan_adhimukti" target="_blank" rel="noopener" class="btn magnetic">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 11.2c-.3-2.6-2-3.9-4.4-3.9-2 0-3.4 1-4 2.4M8 15.6c.5 1.4 1.9 2.2 3.6 2.1 2.2-.1 3.6-1.5 3.6-3.4 0-2.3-2.3-3.2-4.6-2.9-1.6.2-2.6 1-2.5 2 .1 1.2 1.4 1.7 2.7 1.6 2.4-.2 3.9-1.9 3.9-5.1M12 21c5 0 8.5-3.5 8.5-9S17 3 12 3 3.5 6.5 3.5 12 7 21 12 21z"/></svg>
+          Threads
+        </a>
+      </div>
+      <footer class="footer">
+        <span>© <span id="year"></span> Farhan Adhimukti Tertia</span>
+        <span>Farhan<span class="red">.</span></span>
+      </footer>
+    </section>
+  </main>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <div class="lightbox" aria-hidden="true">
+    <button class="lightbox__close" aria-label="Tutup">✕</button>
+    <img alt="" />
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.29/dist/lenis.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

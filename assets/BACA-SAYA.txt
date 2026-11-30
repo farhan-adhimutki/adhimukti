@@ -1,0 +1,12 @@
+SLOT GAMBAR — taruh file dengan nama persis seperti ini:
+
+assets/foto-farhan.webp           -> foto hero (SUDAH TERISI, latar transparan)
+assets/web/web-hukum.webp         -> SUDAH TERISI, screenshot law.unja.ac.id
+assets/web/web-jisip.webp         -> SUDAH TERISI, screenshot fisipol.unja.ac.id
+assets/web/web-ilmu-politik.webp  -> SUDAH TERISI, screenshot ilmupolitik.unja.ac.id
+assets/web/web-ilmu-pemerintahan.webp -> SUDAH TERISI, screenshot ipem.unja.ac.id
+assets/desain/desain-1.webp ... desain-4.webp   -> SUDAH TERISI, desain feed IG (rasio 9:16)
+assets/poster/poster-1.webp ... poster-5.webp   -> SUDAH TERISI, poster pembicara (rasio 4:5)
+
+Selama file belum ada, otomatis tampil kotak placeholder.
+Format .jpg/.png juga bisa — tinggal ganti ekstensi di index.html.
