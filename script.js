@@ -231,27 +231,44 @@ if (!REDUCE) {
   });
 } else gsap.set($$(".w", aboutText), { opacity: 1 });
 
-/* ---------- 10b. Video profil: tampil hanya saat berputar + tombol suara ---------- */
+/* ---------- 10b. Video profil: mulai saat terlihat di layar + tombol suara ---------- */
 {
   const box = $(".about__video");
   const iframe = $(".about__video iframe");
   const soundBtn = $(".about__video-sound");
   const send = (msg) => iframe.contentWindow && iframe.contentWindow.postMessage(JSON.stringify(msg), "*");
   const yt = (func, args = []) => send({ event: "command", func, args });
+  let ready = false, inView = false, started = false;
+
+  const play = () => {
+    if (!ready || !inView) return;
+    if (!started) { yt("seekTo", [0, true]); started = true; } // pertama kali tampil: mulai dari awal
+    yt("mute"); yt("playVideo");
+    if (soundBtn && soundBtn.getAttribute("aria-pressed") === "true") yt("unMute");
+  };
+
   if (box && iframe) {
-    // dengarkan status pemutar YouTube; tampilkan video hanya saat state = playing (1)
     window.addEventListener("message", (e) => {
-      if (!/youtube(-nocookie)?\.com$/.test(new URL(e.origin).hostname)) return;
+      let host; try { host = new URL(e.origin).hostname; } catch { return; }
+      if (!/youtube(-nocookie)?\.com$/.test(host)) return;
       let data; try { data = JSON.parse(e.data); } catch { return; }
+      if (data.event === "onReady" || data.event === "initialDelivery") { ready = true; play(); }
       const state = data.event === "onStateChange" ? data.info : data.info && data.info.playerState;
       if (state === undefined || state === null) return;
       box.classList.toggle("is-playing", state === 1);
-      if (state === 0 || state === 2 || state === 5) yt("playVideo"); // selesai / jeda / siap → putar lagi
+      // selesai / jeda tak sengaja saat masih terlihat → putar lagi
+      if (inView && (state === 0 || state === 2 || state === 5)) yt("playVideo");
     });
     iframe.addEventListener("load", () => {
       send({ event: "listening", id: "profil", channel: "widget" });
-      yt("mute"); yt("playVideo");
+      ready = true; play();
     });
+    // mulai hanya ketika video sudah terlihat; jeda saat keluar layar
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      if (inView) play(); else yt("pauseVideo");
+    }, { threshold: 0.5 }).observe(box);
+
     soundBtn && soundBtn.addEventListener("click", () => {
       const on = soundBtn.getAttribute("aria-pressed") !== "true";
       yt(on ? "unMute" : "mute");
