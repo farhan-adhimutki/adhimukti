@@ -231,21 +231,34 @@ if (!REDUCE) {
   });
 } else gsap.set($$(".w", aboutText), { opacity: 1 });
 
-/* ---------- 10b. Video profil: tombol suara (YouTube iframe postMessage) ---------- */
+/* ---------- 10b. Video profil: tampil hanya saat berputar + tombol suara ---------- */
 {
+  const box = $(".about__video");
   const iframe = $(".about__video iframe");
   const soundBtn = $(".about__video-sound");
-  const yt = (func, args = []) => iframe.contentWindow && iframe.contentWindow.postMessage(JSON.stringify({ event: "command", func, args }), "*");
-  if (iframe && soundBtn) {
-    soundBtn.addEventListener("click", () => {
+  const send = (msg) => iframe.contentWindow && iframe.contentWindow.postMessage(JSON.stringify(msg), "*");
+  const yt = (func, args = []) => send({ event: "command", func, args });
+  if (box && iframe) {
+    // dengarkan status pemutar YouTube; tampilkan video hanya saat state = playing (1)
+    window.addEventListener("message", (e) => {
+      if (!/youtube(-nocookie)?\.com$/.test(new URL(e.origin).hostname)) return;
+      let data; try { data = JSON.parse(e.data); } catch { return; }
+      const state = data.event === "onStateChange" ? data.info : data.info && data.info.playerState;
+      if (state === undefined || state === null) return;
+      box.classList.toggle("is-playing", state === 1);
+      if (state === 0 || state === 2 || state === 5) yt("playVideo"); // selesai / jeda / siap → putar lagi
+    });
+    iframe.addEventListener("load", () => {
+      send({ event: "listening", id: "profil", channel: "widget" });
+      yt("mute"); yt("playVideo");
+    });
+    soundBtn && soundBtn.addEventListener("click", () => {
       const on = soundBtn.getAttribute("aria-pressed") !== "true";
       yt(on ? "unMute" : "mute");
       if (on) { yt("setVolume", [80]); yt("playVideo"); }
       soundBtn.setAttribute("aria-pressed", on);
-      $("span", soundBtn).textContent = on ? "Matikan suara" : "Nyalakan suara";
+      soundBtn.setAttribute("aria-label", on ? "Matikan suara" : "Nyalakan suara");
     });
-    // jaga-jaga: pastikan tetap jalan setelah iframe siap
-    iframe.addEventListener("load", () => { yt("mute"); yt("playVideo"); });
   }
 }
 

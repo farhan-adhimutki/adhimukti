@@ -216,7 +216,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
       0 0 16px rgba(255, 42, 31, .65);
   }
 
-  .hero__top { top: calc(20px + env(safe-area-inset-top)); }
   .footer { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 380px) {
@@ -306,13 +305,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @keyframes drip { to { top: 100%; } }
 
 @media (max-width: 760px) {
-  .hero__word { top: 25%; }
-  .hero__photo { width: 100vw; height: 80%; }
+  .hero__word { top: 17%; }
+  .hero__photo { width: 100vw; height: 87%; }
   .hero__photo::after { left: 0; right: 0; }
   .hero__name { bottom: calc(104px + env(safe-area-inset-bottom)); }
   .hero__tagline { display: none; }
   .hero__scroll { display: none; }
-  .hero__top { font-size: 10px; }
+  .hero__top { font-size: 10px; top: calc(18px + env(safe-area-inset-top)); }
 }
 
 /* ---------- Marquee ---------- */
@@ -350,29 +349,36 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .about__video {
   position: relative; margin: 0 0 clamp(56px, 8vw, 100px); max-width: 1150px;
   aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden;
-  background: #000; border: 1px solid rgba(225, 6, 0, .35);
+  background: #000 url("https://i.ytimg.com/vi/8W5CGcIvZ7k/maxresdefault.jpg") center / cover no-repeat;
+  border: 1px solid rgba(225, 6, 0, .35);
   box-shadow: 0 24px 60px rgba(0, 0, 0, .55), 0 0 50px rgba(225, 6, 0, .18);
 }
-/* iframe sedikit diperbesar supaya judul & logo YouTube di tepi terpotong */
-.about__video-frame { position: absolute; inset: 0; transform: scale(1.18); transform-origin: center; }
+/* iframe diperbesar supaya semua tampilan YouTube di tepi terpotong,
+   dan baru ditampilkan setelah video benar-benar berputar */
+.about__video-frame {
+  position: absolute; inset: 0; transform: scale(1.32); transform-origin: center;
+  opacity: 0; transition: opacity .6s ease;
+}
+.about__video.is-playing .about__video-frame { opacity: 1; }
 .about__video-frame iframe { width: 100%; height: 100%; border: 0; display: block; pointer-events: none; }
 /* lapisan penutup: video tidak bisa diklik / dibuka ke YouTube */
 .about__video-shield { position: absolute; inset: 0; z-index: 1; }
 .about__video-sound {
   position: absolute; z-index: 2; right: 14px; bottom: 14px;
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 9px 14px; border-radius: 999px; font-size: 12px; font-weight: 500;
-  background: rgba(10, 10, 10, .6); border: 1px solid rgba(255, 255, 255, .15);
+  width: 42px; height: 42px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: rgba(10, 10, 10, .55); border: 1px solid rgba(255, 255, 255, .18);
   backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-  transition: background .3s, border-color .3s;
+  transition: background .3s, border-color .3s, transform .3s var(--ease);
 }
 .about__video-sound:hover { background: var(--red); border-color: var(--red); }
-.about__video-sound svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.about__video-sound:active { transform: scale(.92); }
+.about__video-sound svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .about__video-sound svg path:first-child { fill: currentColor; stroke: none; }
 .about__video-sound .w { display: none; }
 .about__video-sound[aria-pressed="true"] .w { display: inline; }
 .about__video-sound[aria-pressed="true"] .x { display: none; }
-@media (max-width: 760px) { .about__video { border-radius: 14px; } .about__video-sound { right: 10px; bottom: 10px; padding: 8px 12px; } }
+@media (max-width: 760px) { .about__video { border-radius: 14px; } .about__video-sound { right: 10px; bottom: 10px; width: 38px; height: 38px; } }
 
 .about__grid {
   position: relative; isolation: isolate;
