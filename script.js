@@ -231,6 +231,24 @@ if (!REDUCE) {
   });
 } else gsap.set($$(".w", aboutText), { opacity: 1 });
 
+/* ---------- 10b. Video profil: tombol suara (YouTube iframe postMessage) ---------- */
+{
+  const iframe = $(".about__video iframe");
+  const soundBtn = $(".about__video-sound");
+  const yt = (func, args = []) => iframe.contentWindow && iframe.contentWindow.postMessage(JSON.stringify({ event: "command", func, args }), "*");
+  if (iframe && soundBtn) {
+    soundBtn.addEventListener("click", () => {
+      const on = soundBtn.getAttribute("aria-pressed") !== "true";
+      yt(on ? "unMute" : "mute");
+      if (on) { yt("setVolume", [80]); yt("playVideo"); }
+      soundBtn.setAttribute("aria-pressed", on);
+      $("span", soundBtn).textContent = on ? "Matikan suara" : "Nyalakan suara";
+    });
+    // jaga-jaga: pastikan tetap jalan setelah iframe siap
+    iframe.addEventListener("load", () => { yt("mute"); yt("playVideo"); });
+  }
+}
+
 /* ---------- 11. Judul: huruf naik satu per satu ---------- */
 $$(".split-chars").forEach((el) => {
   const html = el.innerHTML;
