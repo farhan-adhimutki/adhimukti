@@ -353,10 +353,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   border: 1px solid rgba(225, 6, 0, .35);
   box-shadow: 0 24px 60px rgba(0, 0, 0, .55), 0 0 50px rgba(225, 6, 0, .18);
 }
-/* iframe diperbesar supaya semua tampilan YouTube di tepi terpotong,
-   dan baru ditampilkan setelah video benar-benar berputar */
+/* iframe ukuran asli (video utuh), baru ditampilkan setelah benar-benar berputar */
 .about__video-frame {
-  position: absolute; inset: 0; transform: scale(1.32); transform-origin: center;
+  position: absolute; inset: 0;
   opacity: 0; transition: opacity .6s ease;
 }
 .about__video.is-playing .about__video-frame { opacity: 1; }
