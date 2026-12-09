@@ -164,24 +164,24 @@ lenis.on("scroll", ({ scroll }) => {
   lastY = scroll;
 });
 
-/* ---------- 7. Menu mobile ---------- */
+/* ---------- 7. Menu mobile (kapsul memanjang) ---------- */
 const burger = $(".nav__burger");
-const menu = $(".menu");
+const panel = $(".nav__panel");
 let menuOpen = false;
 function toggleMenu(open = !menuOpen) {
   menuOpen = open;
+  nav.classList.toggle("is-open", open);
+  nav.classList.remove("is-hidden");
   burger.classList.toggle("is-open", open);
   burger.setAttribute("aria-expanded", open);
-  menu.classList.toggle("is-open", open);
-  menu.setAttribute("aria-hidden", !open);
-  open ? lenis.stop() : lenis.start();
-  gsap.to(menu, {
-    clipPath: open ? "circle(150% at calc(100% - 40px) 30px)" : "circle(0% at calc(100% - 40px) 30px)",
-    duration: 0.9, ease: "power4.inOut",
-  });
-  if (open) gsap.fromTo($$("a", menu), { y: 60, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: 0.06, delay: 0.3, duration: 0.7, ease: "power3.out" });
+  burger.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
+  panel.setAttribute("aria-hidden", !open);
+  gsap.to(panel, { height: open ? "auto" : 0, duration: open ? 0.6 : 0.45, ease: "power3.inOut", overwrite: true });
+  if (open) gsap.fromTo($$("a", panel), { y: 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: 0.05, delay: 0.12, duration: 0.5, ease: "power3.out" });
 }
 burger.addEventListener("click", () => toggleMenu());
+document.addEventListener("click", (e) => { if (menuOpen && !nav.contains(e.target)) toggleMenu(false); });
+window.addEventListener("resize", () => { if (menuOpen && window.innerWidth > 860) toggleMenu(false); });
 
 /* ---------- 8. Link anchor pakai smooth scroll ---------- */
 $$('a[href^="#"]').forEach((a) =>

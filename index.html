@@ -35,9 +35,9 @@
   <!-- ============ CURSOR (desktop) ============ -->
   <div class="cursor" aria-hidden="true"></div>
 
-  <!-- ============ NAV ============ -->
+  <!-- ============ NAV (kapsul di HP) ============ -->
   <header class="nav">
-    <a href="#hero" class="nav__logo">Farhan<span>.</span></a>
+    <a href="#hero" class="nav__logo"><i class="nav__orb" aria-hidden="true"></i><span>Farhan<em>.</em></span></a>
     <nav class="nav__links" aria-label="Navigasi utama">
       <a href="#tentang">Tentang</a>
       <a href="#sertifikasi">Sertifikasi</a>
@@ -46,19 +46,21 @@
       <a href="#pengalaman">Pengalaman</a>
       <a href="#kontak">Kontak</a>
     </nav>
-    <button class="nav__burger" aria-label="Buka menu" aria-expanded="false">
-      <span></span><span></span>
-    </button>
+    <div class="nav__actions">
+      <a href="#kontak" class="nav__cta">Kontak</a>
+      <button class="nav__burger" aria-label="Buka menu" aria-expanded="false" aria-controls="navPanel">
+        <span></span><span></span>
+      </button>
+    </div>
+    <nav class="nav__panel" id="navPanel" aria-label="Menu" aria-hidden="true">
+      <a href="#tentang"><span>01</span>Tentang<i>↗</i></a>
+      <a href="#sertifikasi"><span>02</span>Sertifikasi<i>↗</i></a>
+      <a href="#proyek"><span>03</span>Proyek<i>↗</i></a>
+      <a href="#desain"><span>04</span>Desain<i>↗</i></a>
+      <a href="#pengalaman"><span>05</span>Pengalaman<i>↗</i></a>
+      <a href="#kontak"><span>06</span>Kontak<i>↗</i></a>
+    </nav>
   </header>
-
-  <div class="menu" aria-hidden="true">
-    <a href="#tentang">Tentang</a>
-    <a href="#sertifikasi">Sertifikasi</a>
-    <a href="#proyek">Proyek</a>
-    <a href="#desain">Desain</a>
-    <a href="#pengalaman">Pengalaman</a>
-    <a href="#kontak">Kontak</a>
-  </div>
 
   <main>
     <!-- ============ 1. HERO ============ -->
