@@ -151,30 +151,44 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .nav__links a.is-active { color: var(--red-2); }
 .nav__links .l-short { display: none; }
 
-/* ---------- Nav kapsul di bawah (HP & tablet) ---------- */
+/* ---------- Nav kapsul 3D neon di bawah (HP & tablet) ---------- */
+@keyframes navFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+@keyframes neonPulse {
+  0%, 100% { box-shadow: var(--nav-depth), 0 0 14px rgba(255, 42, 31, .45), 0 0 34px rgba(225, 6, 0, .28); }
+  50%      { box-shadow: var(--nav-depth), 0 0 20px rgba(255, 42, 31, .6),  0 0 46px rgba(225, 6, 0, .38); }
+}
 @media (max-width: 860px) {
   .nav {
-    top: auto; left: 8px; right: 8px;
-    bottom: calc(12px + env(safe-area-inset-bottom));
-    justify-content: flex-start; gap: 2px;
-    padding: 5px; border-radius: 999px;
-    background: rgba(16, 16, 16, .62);
-    backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
-    border: 1px solid rgba(255, 255, 255, .09);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 14px 34px rgba(0, 0, 0, .5), 0 0 42px rgba(225, 6, 0, .14);
+    --nav-depth:
+      inset 0 1.5px 0 rgba(255, 255, 255, .16),      /* kilau tepi atas */
+      inset 0 -3px 6px rgba(0, 0, 0, .55),           /* bayangan dalam bawah */
+      0 5px 0 #2a0503,                                /* ketebalan kapsul (3D) */
+      0 16px 26px rgba(0, 0, 0, .6);                  /* bayangan jatuh */
+    top: auto; left: 12px; right: 12px;
+    bottom: calc(30px + env(safe-area-inset-bottom));
+    justify-content: center;
+    padding: 6px; border-radius: 999px;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, .10) 0%, rgba(255, 255, 255, 0) 48%),
+      linear-gradient(180deg, #2a1312 0%, #120707 100%);
+    border: 1px solid rgba(255, 70, 58, .6);
+    box-shadow: var(--nav-depth), 0 0 14px rgba(255, 42, 31, .45), 0 0 34px rgba(225, 6, 0, .28);
+    animation: navFloat 3.2s ease-in-out infinite, neonPulse 3.2s ease-in-out infinite;
+    transition: opacity .45s var(--ease), filter .45s var(--ease), scale .45s var(--ease);
   }
-  .nav.is-scrolled { background: rgba(16, 16, 16, .74); }
+  .nav.is-scrolled { background:
+      linear-gradient(180deg, rgba(255, 255, 255, .10) 0%, rgba(255, 255, 255, 0) 48%),
+      linear-gradient(180deg, #2a1312 0%, #120707 100%); }
   .nav.is-hidden { transform: none; }
+  /* saat di-scroll: transparan; saat berhenti muncul lagi lalu mengambang */
+  .nav.is-scrolling { opacity: .12; filter: blur(1px); scale: .97; animation-play-state: paused; }
 
-  .nav__logo {
-    flex: none; font-size: 12.5px; font-weight: 700; letter-spacing: -0.01em;
-    padding: 0 8px 0 10px; border-right: 1px solid rgba(255, 255, 255, .12);
-  }
+  .nav__logo { display: none; }
 
   .nav__links {
     display: flex; gap: 0; min-width: 0; flex: 1; justify-content: space-between;
     overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
-    font-size: 10.5px; font-weight: 500; text-transform: none; letter-spacing: -0.005em;
+    font-size: 11px; font-weight: 500; text-transform: none; letter-spacing: -0.005em;
   }
   /* hanya kalau layar terlalu sempit: bisa digeser, ujung kanan memudar */
   .nav__links.is-overflow {
@@ -184,24 +198,32 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   }
   .nav__links.is-overflow a:last-child { margin-right: 18px; }
   .nav__links::-webkit-scrollbar { display: none; }
-  .nav__links a { flex: none; padding: 9px 7px; border-radius: 999px; color: #cfcac4; transition: background .35s, color .35s, box-shadow .35s; }
+  .nav__links a {
+    flex: none; padding: 9px 9px; border-radius: 999px; color: #e6dfd8;
+    text-shadow: 0 1px 0 rgba(0, 0, 0, .6);
+    transition: background .35s, color .35s, box-shadow .35s;
+  }
   .nav__links a::after { display: none; }
   .nav__links .l-full { display: none; }
   .nav__links .l-short { display: inline; }
   .nav__links a.is-active {
-    color: #fff;
-    background: linear-gradient(180deg, #ff4a3d 0%, #d10700 100%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 4px 14px rgba(225, 6, 0, .45);
+    color: #fff; text-shadow: 0 1px 0 rgba(120, 0, 0, .5);
+    background: linear-gradient(180deg, #ff5a4c 0%, #e00b00 55%, #a80500 100%);
+    box-shadow:
+      inset 0 1.5px 0 rgba(255, 255, 255, .45),
+      inset 0 -2px 3px rgba(80, 0, 0, .45),
+      0 3px 0 #6e0300,
+      0 0 16px rgba(255, 42, 31, .65);
   }
 
   .hero__top { top: calc(20px + env(safe-area-inset-top)); }
-  .footer { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+  .footer { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 380px) {
-  .nav__links { font-size: 10px; }
-  .nav__links a { padding: 9px 5px; }
-  .nav__logo { padding: 0 6px 0 9px; }
+  .nav__links { font-size: 10.5px; }
+  .nav__links a { padding: 9px 6px; }
 }
+@media (prefers-reduced-motion: reduce) { .nav { animation: none !important; } }
 
 /* ---------- Hero ---------- */
 .hero {
@@ -286,7 +308,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @media (max-width: 760px) {
   .hero__word { top: 25%; }
   .hero__photo { width: 100vw; height: 80%; }
-  .hero__name { bottom: calc(80px + env(safe-area-inset-bottom)); }
+  .hero__photo::after { left: 0; right: 0; }
+  .hero__name { bottom: calc(104px + env(safe-area-inset-bottom)); }
   .hero__tagline { display: none; }
   .hero__scroll { display: none; }
   .hero__top { font-size: 10px; }

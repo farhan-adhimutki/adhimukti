@@ -125,6 +125,7 @@ function intro() {
     onComplete: () => {
       document.body.classList.remove("is-loading");
       $(".loader").style.display = "none";
+      gsap.set(".nav", { clearProps: "opacity,visibility" });
       lenis.start();
       if (!REDUCE) heroWordLoop();
     },
@@ -160,9 +161,16 @@ const nav = $(".nav");
 const navLinks = $(".nav__links");
 const isMobile = () => window.innerWidth <= 860;
 let lastY = 0;
+let scrollIdle;
 lenis.on("scroll", ({ scroll }) => {
   nav.classList.toggle("is-scrolled", scroll > 40);
   nav.classList.toggle("is-hidden", !isMobile() && scroll > lastY && scroll > 300);
+  // di HP: kapsul transparan selama di-scroll, muncul lagi saat berhenti
+  if (isMobile() && Math.abs(scroll - lastY) > 0.5) {
+    nav.classList.add("is-scrolling");
+    clearTimeout(scrollIdle);
+    scrollIdle = setTimeout(() => nav.classList.remove("is-scrolling"), 260);
+  }
   lastY = scroll;
 });
 
