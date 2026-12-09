@@ -155,33 +155,41 @@ if (!REDUCE) {
     .to(".hero__name", { y: -60, autoAlpha: 0.2, ease: "none" }, 0);
 }
 
-/* ---------- 6. Nav: sembunyi saat scroll turun ---------- */
+/* ---------- 6. Nav: di desktop sembunyi saat scroll turun (di HP selalu tampil di bawah) ---------- */
 const nav = $(".nav");
+const navLinks = $(".nav__links");
+const isMobile = () => window.innerWidth <= 860;
 let lastY = 0;
 lenis.on("scroll", ({ scroll }) => {
   nav.classList.toggle("is-scrolled", scroll > 40);
-  if (!menuOpen) nav.classList.toggle("is-hidden", scroll > lastY && scroll > 300);
+  nav.classList.toggle("is-hidden", !isMobile() && scroll > lastY && scroll > 300);
   lastY = scroll;
 });
 
-/* ---------- 7. Menu mobile (kapsul memanjang) ---------- */
-const burger = $(".nav__burger");
-const panel = $(".nav__panel");
-let menuOpen = false;
-function toggleMenu(open = !menuOpen) {
-  menuOpen = open;
-  nav.classList.toggle("is-open", open);
-  nav.classList.remove("is-hidden");
-  burger.classList.toggle("is-open", open);
-  burger.setAttribute("aria-expanded", open);
-  burger.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
-  panel.setAttribute("aria-hidden", !open);
-  gsap.to(panel, { height: open ? "auto" : 0, duration: open ? 0.6 : 0.45, ease: "power3.inOut", overwrite: true });
-  if (open) gsap.fromTo($$("a", panel), { y: 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: 0.05, delay: 0.12, duration: 0.5, ease: "power3.out" });
+/* ---------- 7. Menu aktif mengikuti section yang sedang dilihat ---------- */
+const navItems = $$("a", navLinks).map((a) => ({ a, sec: $(a.getAttribute("href")) })).filter((x) => x.sec);
+let activeId = null;
+function updateActive() {
+  const line = window.innerHeight * 0.5;
+  let cur = null;
+  navItems.forEach(({ sec }) => { if (sec.getBoundingClientRect().top <= line) cur = sec.id; });
+  if (cur === activeId) return;
+  activeId = cur;
+  navItems.forEach(({ a, sec }) => {
+    const on = sec.id === cur;
+    a.classList.toggle("is-active", on);
+    if (on && isMobile() && navLinks.classList.contains("is-overflow")) {
+      navLinks.scrollTo({ left: a.offsetLeft - (navLinks.clientWidth - a.offsetWidth) / 2, behavior: "smooth" });
+    }
+  });
 }
-burger.addEventListener("click", () => toggleMenu());
-document.addEventListener("click", (e) => { if (menuOpen && !nav.contains(e.target)) toggleMenu(false); });
-window.addEventListener("resize", () => { if (menuOpen && window.innerWidth > 860) toggleMenu(false); });
+function checkOverflow() {
+  navLinks.classList.remove("is-overflow");
+  navLinks.classList.toggle("is-overflow", isMobile() && navLinks.scrollWidth > navLinks.clientWidth + 1);
+}
+lenis.on("scroll", updateActive);
+window.addEventListener("resize", () => { checkOverflow(); activeId = null; updateActive(); });
+document.fonts.ready.then(() => { checkOverflow(); updateActive(); });
 
 /* ---------- 8. Link anchor pakai smooth scroll ---------- */
 $$('a[href^="#"]').forEach((a) =>
@@ -189,7 +197,6 @@ $$('a[href^="#"]').forEach((a) =>
     const target = $(a.getAttribute("href"));
     if (!target) return;
     e.preventDefault();
-    if (menuOpen) toggleMenu(false);
     lenis.scrollTo(target, { offset: 0, duration: 1.4 });
   })
 );
@@ -334,4 +341,4 @@ document.addEventListener("click", (e) => {
   }
 });
 lb.addEventListener("click", (e) => { if (e.target !== lbImg) closeLb(); });
-window.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeLb(); if (menuOpen) toggleMenu(false); } });
+window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLb(); });
