@@ -162,11 +162,12 @@ const navLinks = $(".nav__links");
 const isMobile = () => window.innerWidth <= 860;
 let lastY = 0;
 let scrollIdle;
+let navJumping = false; // true selama scroll otomatis karena menu ditekan
 lenis.on("scroll", ({ scroll }) => {
   nav.classList.toggle("is-scrolled", scroll > 40);
   nav.classList.toggle("is-hidden", !isMobile() && scroll > lastY && scroll > 300);
   // di HP: kapsul transparan selama di-scroll, muncul lagi saat berhenti
-  if (isMobile() && Math.abs(scroll - lastY) > 0.5) {
+  if (isMobile() && !navJumping && Math.abs(scroll - lastY) > 0.5) {
     nav.classList.add("is-scrolling");
     clearTimeout(scrollIdle);
     scrollIdle = setTimeout(() => nav.classList.remove("is-scrolling"), 260);
@@ -205,7 +206,12 @@ $$('a[href^="#"]').forEach((a) =>
     const target = $(a.getAttribute("href"));
     if (!target) return;
     e.preventDefault();
-    lenis.scrollTo(target, { offset: 0, duration: 1.4 });
+    const fromNav = !!a.closest(".nav");
+    if (fromNav) { navJumping = true; nav.classList.remove("is-scrolling"); clearTimeout(scrollIdle); }
+    lenis.scrollTo(target, {
+      offset: 0, duration: 1.4,
+      onComplete: () => { if (fromNav) setTimeout(() => (navJumping = false), 100); },
+    });
   })
 );
 
